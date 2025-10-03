@@ -1,0 +1,47 @@
+@model IEnumerable<citas_medicas.Models.CitaMedica>
+@{
+    ViewData["Title"] = "Citas Médicas";
+}
+
+<h1>⚕️ Bienvenido al registro, ingrese sus datos por favor ⚕️</h1>
+<h2 style="color: blue;">Citas Médicas</h2>
+
+@if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+<table class="table">
+    <thead>
+        <tr>
+            <th>🐱 Paciente</th>
+            <th>👩🏻‍⚕️ Doctor</th>
+            <th>🗓️ Fecha</th>
+            <th>🏥 Motivo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cita in Model)
+        {
+            <tr>
+                <td>@cita.Paciente</td>
+                <td>@cita.Doctor</td>
+                <td>@cita.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@cita.Motivo</td>
+                  <td>
+                    <a asp-controller="Cita" asp-action="AbrirVistaEditar" asp-route-id="@cita.Id" class="btn btn-warning btn-sm">✏️ Editar</a>
+                    <a asp-controller="Cita" asp-action="Eliminar" asp-route-id="@cita.Id" class="btn btn-danger btn-sm">🗑️ Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-controller="Cita" asp-action="AbrirVistaCrear" class="btn btn-success">➕ Crear Cita</a>
+</p>
+
+@* 🧠 Recordatorio para mí: Razor es la sintaxis que permite mezclar HTML con C# en las vistas de ASP.NET Core. Se usa para generar 
+contenido dinámico del lado del servidor. *@
